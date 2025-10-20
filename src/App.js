@@ -19,10 +19,14 @@ function App() {
   }, []);
 
   console.log(userData);
+  const refresh = () => {
+    getRandomUser().then((user) => setUserData(user.results[0]));
+  }
   
   return (
     <div className="App">
       {userData && <UserCard data={userData} />}
+      <button onClick={refresh}>Refresh User</button>
       {data ? data.map((e) => <PostCard title = {e.title} body = {e.body} />) : <p>No Data</p>
       }
       
